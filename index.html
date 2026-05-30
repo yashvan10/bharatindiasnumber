@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BharatSphere - Helping Each Other, One Contact at a Time</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- App Header -->
+  <header>
+    <div class="logo-container">
+      <div class="logo-icon">BS</div>
+      <div class="logo-text">BharatSphere</div>
+    </div>
+    <div class="network-status">
+      <span class="status-dot"></span>
+      <span id="sync-text">Connected with 4,892 helpful neighbors online</span>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="app-container">
+
+    <!-- Hero Showcase -->
+    <section class="hero-section">
+      <div class="hero-content">
+        <h1 class="hero-title">Helping Each Other, One Contact at a Time 🇮🇳❤️</h1>
+        <p class="hero-desc">Welcome to India's most friendly shared directory! Here, we help each other by sharing useful, verified contacts—like caring doctors, trusted local electricians, business partners, or emergency services. Together, we make finding reliable help easier for everyone! 😊</p>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <span class="stat-val" id="stat-total-contacts">0</span>
+            <span class="stat-lbl">Shared Contacts</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-val" id="stat-countries">0</span>
+            <span class="stat-lbl">States Helping</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-val" id="stat-verification">99.9%</span>
+            <span class="stat-lbl">Active & Verified</span>
+          </div>
+        </div>
+      </div>
+      <div>
+        <button class="btn" id="open-share-modal-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+          Share a Contact
+        </button>
+      </div>
+    </section>
+
+    <!-- Left/Primary Workspace: Directory -->
+    <div class="directory-section">
+      
+      <!-- Toolbar: Search & Tags -->
+      <div class="toolbar">
+        <div class="search-box-container">
+          <input type="text" class="search-input" id="directory-search" placeholder="Type here to search by name, state, helper type...">
+          <svg class="search-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </div>
+        
+        <!-- Category Filters -->
+        <div class="filter-tags" id="category-filters">
+          <button class="tag-btn active" data-category="all">All Contacts</button>
+          <button class="tag-btn" data-category="professional">💼 Work & Business</button>
+          <button class="tag-btn" data-category="personal">🤝 Friends & Family</button>
+          <button class="tag-btn" data-category="services">🛠️ Trusted Helpers</button>
+          <button class="tag-btn" data-category="emergency">🚑 Urgent & Medical</button>
+        </div>
+      </div>
+
+      <!-- Section Title & Counter -->
+      <div class="section-header">
+        <h2 class="section-title">
+          Community Phonebook
+          <span class="result-count" id="contacts-count">0 contacts</span>
+        </h2>
+      </div>
+
+      <!-- Main Directory Grid -->
+      <div class="contacts-grid" id="contacts-grid-container">
+        <!-- Rendered by JavaScript dynamically -->
+      </div>
+    </div>
+
+    <!-- Right Workspace: Live Network Activity Feed -->
+    <aside class="activity-panel">
+      <div class="panel-header">
+        <h3 class="panel-title">
+          <span class="live-beacon"></span>
+          Recent Kind Acts
+        </h3>
+      </div>
+      <div class="activity-feed-container" id="activity-feed">
+        <!-- Dynamic scroll notifications -->
+      </div>
+    </aside>
+
+  </main>
+
+  <!-- Share Contact Form Modal -->
+  <div class="modal-overlay" id="share-modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">Share a Helpful Contact</h3>
+        <button class="close-btn" id="close-modal-btn">&times;</button>
+      </div>
+      
+      <form id="share-contact-form" autocomplete="off">
+        <div class="form-group">
+          <label class="form-label" for="input-name">Contact's Name *</label>
+          <input type="text" id="input-name" class="form-input" placeholder="e.g. Ramesh Kumar (Electrician)" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="input-phone">Phone Number *</label>
+          <input type="tel" id="input-phone" class="form-input" placeholder="e.g. 9876543210" required>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="select-country">Their State *</label>
+            <select id="select-country" class="form-input" style="appearance: none; background-image: url('data:image/svg+xml;utf8,<svg fill=%22%23a1a1aa%22 height=%2224%22 viewBox=%220 0 24 24%22 width=%2224%22 xmlns=%22http://www.w3.org/2000/svg%22><path d=%22M7 10l5 5 5-5z%22/></svg>'); background-repeat: no-repeat; background-position: right 10px center; padding-right: 30px;" required>
+              <option value="" disabled selected>Select state</option>
+              <option value="MH">Maharashtra</option>
+              <option value="DL">Delhi</option>
+              <option value="KA">Karnataka</option>
+              <option value="TN">Tamil Nadu</option>
+              <option value="UP">Uttar Pradesh</option>
+              <option value="WB">West Bengal</option>
+              <option value="GJ">Gujarat</option>
+              <option value="PB">Punjab</option>
+              <option value="KL">Kerala</option>
+              <option value="RJ">Rajasthan</option>
+              <option value="TG">Telangana</option>
+              <option value="AP">Andhra Pradesh</option>
+              <option value="HR">Haryana</option>
+              <option value="MP">Madhya Pradesh</option>
+              <option value="BR">Bihar</option>
+              <option value="OR">Odisha</option>
+              <option value="AS">Assam</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="select-category">Category *</label>
+            <select id="select-category" class="form-input" style="appearance: none; background-image: url('data:image/svg+xml;utf8,<svg fill=%22%23a1a1aa%22 height=%2224%22 viewBox=%220 0 24 24%22 width=%2224%22 xmlns=%22http://www.w3.org/2000/svg%22><path d=%22M7 10l5 5 5-5z%22/></svg>'); background-repeat: no-repeat; background-position: right 10px center; padding-right: 30px;" required>
+              <option value="professional">💼 Work & Business</option>
+              <option value="personal">🤝 Friends & Family</option>
+              <option value="services">🛠️ Trusted Helpers</option>
+              <option value="emergency">🚑 Urgent & Medical</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="disclaimer-card">
+          <span style="font-size: 1.2rem; margin-right: 4px;">❤️</span>
+          <div>
+            <strong>Welcome to the family!</strong> By sharing this contact, you are helping neighbors across India find verified help. Please make sure you have their consent so we keep our community happy and respectful!
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 1rem; justify-content: flex-end;">
+          <button type="button" class="btn btn-secondary" id="cancel-modal-btn">Cancel</button>
+          <button type="submit" class="btn">Share with Community</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification System -->
+  <div class="toast-container" id="toast-container">
+    <!-- Notifications are appended dynamically -->
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 BharatSphere Family. Made with love for a helpful, connected India. <a href="#">Community Guidelines</a> &bull; <a href="#">Privacy Policy</a></p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
